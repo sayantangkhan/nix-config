@@ -207,6 +207,13 @@
         # terminal colors
         set -g default-terminal "screen-256color"
 
+        # Pass cursor-shape changes through to the outer terminal (e.g. nvim's
+        # bar cursor in insert mode)
+        set -as terminal-features ',*:cstyle'
+
+        # Let programs (e.g. nvim over SSH) set the system clipboard via OSC 52
+        set -g set-clipboard on
+
         # Other customizations
         set -g status-bg black
         set -g status-fg white
