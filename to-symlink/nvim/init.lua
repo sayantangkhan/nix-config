@@ -11,6 +11,14 @@ vim.opt.smartcase = true
 vim.opt.undofile = true
 vim.opt.mouse = "a"
 
+-- Cursor: block in normal/visual, blinking bar in insert, underline in replace
+vim.opt.guicursor = "n-v-c-sm:block,i-ci-ve:ver25-blinkon500-blinkoff500,r-cr-o:hor20"
+
+-- Use the system clipboard for all yanks, deletes and puts, so text can be
+-- copied between nvim processes and other apps (wl-copy on Wayland,
+-- pbcopy on macOS, OSC 52 over SSH when no clipboard tool is present)
+vim.opt.clipboard = "unnamedplus"
+
 -- Colorscheme: the "classic" filter is the original Monokai palette
 vim.opt.termguicolors = true
 require("monokai-pro").setup({ filter = "classic" })
