@@ -18,6 +18,13 @@
       "font-source-code-pro"
       "vlc"
     ];
+    # Mac App Store apps (name = App Store ID); needs an App Store sign-in.
+    # With cleanup = "uninstall", brew bundle also UNINSTALLS any App Store
+    # app not listed here, so every App Store app to keep must be listed
+    # (shared ones here, per-machine ones in flake.nix).
+    masApps = {
+      "Magnet" = 441258766;
+    };
   };
 
   # Necessary for using flakes on this system.

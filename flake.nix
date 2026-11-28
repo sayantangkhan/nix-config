@@ -17,6 +17,14 @@
     darwinConfigurations."Sayantans-Mac-mini" = nix-darwin.lib.darwinSystem {
       modules = [
         ./darwin.nix
+        {
+          homebrew.masApps = {
+            "Tailscale" = 1475387142;
+            # Current App Store IDs
+            "Keynote" = 361285480;
+            "Numbers" = 361304891;
+          };
+        }
         home-manager.darwinModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
@@ -30,6 +38,17 @@
     darwinConfigurations."Sayantans-MacBook-Pro" = nix-darwin.lib.darwinSystem {
       modules = [
         ./darwin.nix
+        {
+          homebrew.masApps = {
+            # Legacy IDs of the copies installed here; the App Store now
+            # lists these apps as Keynote 361285480, Numbers 361304891,
+            # Pages 361309726
+            "Keynote" = 409183694;
+            "Numbers" = 409203825;
+            "Pages" = 409201541;
+            "UTM" = 1538878817;
+          };
+        }
         home-manager.darwinModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
