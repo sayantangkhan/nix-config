@@ -42,8 +42,14 @@ require("blink.cmp").setup({
   signature = { enabled = true },
 })
 
--- Auto-insert the closing bracket or quote when typing the opening one
-require("nvim-autopairs").setup({})
+-- Auto-insert the closing bracket or quote when typing the opening one.
+-- Don't pair inside strings (e.g. "(" or a regex) or comments, where the
+-- closing bracket is usually unwanted and ends up as a stray extra one.
+require("nvim-autopairs").setup({
+  check_ts = true,
+  enable_bracket_in_quote = false,
+  ts_config = { python = { "comment" } },
+})
 
 -- LSP
 -- Rust
