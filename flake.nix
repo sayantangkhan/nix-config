@@ -7,13 +7,16 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    # Separate nixpkgs pin used only for texlive, which is huge. all-update and
+    # nix-update skip this input; run all-update --texlive to bump it.
+    nixpkgs-texlive.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     # emacs-overlay.url = "github:nix-community/emacs-overlay";
   };
 
   # Overlay notes
   # https://fasterthanli.me/series/building-a-rust-service-with-nix has an example of how to do overlays with flakes
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager }: {
+  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nixpkgs-texlive }: {
     darwinConfigurations."Sayantans-Mac-mini" = nix-darwin.lib.darwinSystem {
       modules = [
         ./darwin.nix
@@ -29,6 +32,7 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit nixpkgs-texlive; };
           home-manager.users.sayantan = {
             imports = [ ./home-darwin.nix ./neovim.nix ];
           };
@@ -53,6 +57,7 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit nixpkgs-texlive; };
           home-manager.users.sayantan = {
             imports = [ ./home-darwin.nix ./neovim.nix ];
           };

@@ -1,6 +1,6 @@
 # home.nix
 
-{ config, pkgs, ... }:
+{ config, pkgs, nixpkgs-texlive, ... }:
 
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -113,8 +113,10 @@
       #zotero
       #transmission-gtk
 
-      # LaTeX setup. Commenting this out because it takes forever to build.
-      # texlive.combined.scheme-full
+      # LaTeX setup (full TeX Live: latexmk, biber, makeglossaries, ...)
+      # Taken from the separately pinned nixpkgs-texlive input so routine
+      # updates don't refetch it; bump with all-update --texlive.
+      nixpkgs-texlive.legacyPackages.${pkgs.stdenv.hostPlatform.system}.texliveFull
 
       # Spell check suite
       # aspell
@@ -205,6 +207,12 @@
     ghostty = {
       source = ./to-symlink/ghostty/config;
       target = "/Users/sayantan/.config/ghostty/config";
+    };
+
+    # latexmk config: PDF mode, output to ./build
+    "latexmkrc" = {
+      source = ./to-symlink/linux-dotfiles/latexmkrc;
+      target = ".latexmkrc";
     };
 
     # Zsh config

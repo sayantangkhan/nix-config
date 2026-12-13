@@ -1,5 +1,16 @@
 #!/run/current-system/sw/bin/zsh
 
+# Usage: all-update [--texlive]
+#   --texlive  also update the separately pinned nixpkgs-texlive input (large download)
+update_texlive=0
+for arg in "$@"; do
+	case $arg in
+		--texlive) update_texlive=1 ;;
+		-h|--help) echo "Usage: all-update [--texlive]"; exit 0 ;;
+		*) echo "all-update: unknown option '$arg'" >&2; echo "Usage: all-update [--texlive]" >&2; exit 1 ;;
+	esac
+done
+
 # Homebrew update
 # Must run before the nix-darwin switch. The homebrew activation invokes
 # "brew bundle --force-cleanup", a flag only newer brew versions understand,
@@ -11,7 +22,16 @@ brew upgrade
 # Nix update
 echo "Updating nix"
 
-nix flake update --flake  /Users/sayantan/Sync/configs/nix-config
+FLAKE=/Users/sayantan/Sync/configs/nix-config
+if (( update_texlive )); then
+	echo "Including texlive update"
+	nix flake update --flake $FLAKE
+else
+	# Update every flake input except the pinned nixpkgs-texlive
+	echo "Excluding texlive update: to update it, run 'all-update --texlive'"
+	inputs=(${(f)"$(nix flake metadata --json $FLAKE | jq -r '.locks.nodes.root.inputs | keys[] | select(. != "nixpkgs-texlive")')"})
+	nix flake update --flake $FLAKE $inputs
+fi
 sudo nix run nix-darwin -- switch --flake /Users/sayantan/Sync/configs/nix-config
 nix-collect-garbage -d
 
